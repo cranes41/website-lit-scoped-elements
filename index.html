@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lit Scoped Elements for WebStorm and VS Code</title>
+  <meta name="description" content="IDE support for Open WC scoped elements in Lit components: navigation from tags to classes, checks for unregistered elements, completion, rename, and events. For WebStorm and VS Code.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="./">
+      <img src="assets/icon.svg" alt="" width="32" height="32">
+      <span>Lit Scoped Elements</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#checks">Checks</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/cranes41/lit-scoped-elements">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Every scoped tag, traced to its class.</h1>
+        <p class="lede">
+          Lit Scoped Elements teaches WebStorm and VS Code how
+          <a href="https://open-wc.org/docs/development/scoped-elements/">Open WC scoped elements</a> work.
+          It follows each tag in your <code>html`…`</code> templates to the class you registered for it,
+          flags the tags you forgot to register, and keeps keys, tags and events in step when you rename them.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#install">Install the plugin</a>
+          <a class="button" href="#features">See what it does</a>
+        </div>
+        <p class="fine">Free and open source. Runs entirely in your editor.</p>
+      </div>
+
+      <figure class="editor" aria-labelledby="editor-caption">
+        <div class="editor-bar">
+          <span class="file">my-card.js</span>
+        </div>
+<pre class="code" id="demo-code"><code><span class="line"><span class="kw">import</span> { MyButton } <span class="kw">from</span> <span class="str">'./my-button.js'</span>;</span>
+<span class="line inserted" id="demo-import" hidden><span class="kw">import</span> { MyIcon } <span class="kw">from</span> <span class="str">'./my-icon.js'</span>;</span>
+<span class="line"> </span>
+<span class="line"><span class="kw">class</span> <span class="cls">MyCard</span> <span class="kw">extends</span> ScopedElementsMixin(LitElement) {</span>
+<span class="line">  <span class="kw">static</span> scopedElements = {</span>
+<span class="line">    <span class="str">'my-button'</span>: MyButton,</span>
+<span class="line inserted" id="demo-entry" hidden>    <span class="str">'my-icon'</span>: MyIcon,</span>
+<span class="line">  };</span>
+<span class="line"> </span>
+<span class="line">  render() {</span>
+<span class="line">    <span class="kw">return</span> html`</span>
+<span class="line">      &lt;<span class="tag resolved" tabindex="0" aria-describedby="tip-button">my-button</span> <span class="attr">@pressed</span>=${<span class="kw">this</span>.save}&gt;Save&lt;/<span class="tag">my-button</span>&gt;</span>
+<span class="line">      &lt;<span class="tag missing" id="demo-missing">my-icon</span> <span class="attr">name</span>=<span class="str">"check"</span>&gt;&lt;/<span class="tag">my-icon</span>&gt;</span>
+<span class="line">    `;</span>
+<span class="line">  }</span>
+<span class="line">}</span></code></pre>
+        <span class="tip" role="tooltip" id="tip-button">
+          <strong>MyButton</strong> from my-button.js, registered in <code>MyCard.scopedElements</code>
+        </span>
+        <div class="problem" id="demo-problem" aria-live="polite">
+          <p class="problem-text" id="demo-message">
+            Custom element <code>&lt;my-icon&gt;</code> is not declared in <code>MyCard.scopedElements</code>
+          </p>
+          <button type="button" class="fix" id="demo-fix">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M9.6 1 4 9h3.6L6.4 15 12 7H8.4z" fill="currentColor"/></svg>
+            <span id="demo-fix-label">Add 'my-icon' to scopedElements</span>
+          </button>
+        </div>
+        <figcaption id="editor-caption" class="visually-hidden">
+          A Lit component where the plugin flags an unregistered tag and offers a quick fix.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="band" id="features">
+      <div class="section-head">
+        <h2>Go where the tag goes</h2>
+        <p>
+          Cmd/Ctrl+Click a tag and you land on the class registered for it in <code>scopedElements</code>,
+          inherited and spread entries included. The same works the other way, and for events and properties.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="shortcuts">
+          <caption class="visually-hidden">Actions and their shortcuts in each editor</caption>
+          <thead>
+            <tr><th scope="col">Where you are</th><th scope="col">What you get</th><th scope="col">WebStorm</th><th scope="col">VS Code</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A tag, <code>&lt;my-button&gt;</code></td><td>The class registered for it, or the one defined globally</td><td><kbd>Cmd</kbd>+Click</td><td><kbd>F12</kbd></td></tr>
+            <tr><td>A <code>scopedElements</code> key</td><td>Every template that uses the tag</td><td><kbd>Cmd</kbd>+Click</td><td><kbd>F12</kbd></td></tr>
+            <tr><td><code>@my-event</code> in a template</td><td>The code that fires the event</td><td><kbd>Cmd</kbd>+Click</td><td><kbd>F12</kbd></td></tr>
+            <tr><td>The name in a dispatch</td><td>Every listener, in templates and <code>addEventListener</code></td><td><kbd>Cmd</kbd>+Click</td><td><kbd>F12</kbd></td></tr>
+            <tr><td><code>.prop</code>, <code>attribute</code> or <code>?attribute</code></td><td>The property's declaration</td><td><kbd>Cmd</kbd>+Click</td><td><kbd>F12</kbd></td></tr>
+            <tr><td>A key, a tag, an event or a property</td><td>All its usages</td><td><kbd>Alt</kbd>+<kbd>F7</kbd></td><td><kbd>Shift</kbd>+<kbd>F12</kbd></td></tr>
+            <tr><td>A key or a tag</td><td>Rename the key and every matching tag</td><td><kbd>Shift</kbd>+<kbd>F6</kbd></td><td><kbd>F2</kbd></td></tr>
+            <tr><td>A tag, a binding or an event</td><td>Its class, type, default value and docs</td><td>Hover</td><td>Hover</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Renaming a property updates its bindings too: <code>.userName</code> becomes <code>.fullName</code>,
+        and the attribute <code>username</code> becomes <code>fullname</code>.
+        The <em>Lit Components</em> view lists each component, the elements it registers and the events it fires and hears.
+      </p>
+    </section>
+
+    <section id="checks">
+      <div class="section-head">
+        <h2>Mistakes it catches while you type</h2>
+        <p>Each check comes with a quick fix where one makes sense, and each can be turned down or off.</p>
+      </div>
+
+      <ul class="problems">
+        <li class="sev-warning">
+          <h3>Custom element is not declared in <code>scopedElements</code></h3>
+          <p>The quick fix adds the entry with the right class and imports it.</p>
+        </li>
+        <li class="sev-weak">
+          <h3>Unused <code>scopedElements</code> entry</h3>
+          <p>Faded out, with a quick fix to remove it.</p>
+        </li>
+        <li class="sev-weak">
+          <h3>Event listened to but never fired</h3>
+          <p><code>@toast-vanished</code> that nothing in the project fires, usually a typo. DOM events are never reported.</p>
+        </li>
+        <li class="sev-warning">
+          <h3>Binding that doesn't set the property</h3>
+          <p><code>?size</code> on a non-boolean, an attribute for an <code>attribute: false</code> property, or <code>maxcount</code> when the attribute is <code>max-count</code>.</p>
+        </li>
+        <li class="sev-warning">
+          <h3><code>scopedElements</code> declaration with no effect</h3>
+          <p>Not <code>static</code>, no <code>ScopedElementsMixin</code>, a tag registered twice, or a value that isn't an element class.</p>
+        </li>
+        <li class="sev-weak">
+          <h3>Event listened to where it can't arrive</h3>
+          <p>A listener on a parent for an event fired without <code>bubbles: true</code>. The quick fix adds it.</p>
+        </li>
+        <li class="sev-weak">
+          <h3>Unknown slot name</h3>
+          <p><code>slot="heading"</code> when the element only has <code>header</code> and <code>footer</code>: that content is never shown.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <h2>Completion that knows the component</h2>
+        <p>Suggestions come from the classes you actually registered, not from a list of every tag in the project.</p>
+      </div>
+      <dl class="completions">
+        <div><dt><code>&lt;</code> in a template</dt><dd>The tags available in this class's <code>scopedElements</code></dd></div>
+        <div><dt><code>@</code> on an element</dt><dd>The events its class fires</dd></div>
+        <div><dt>An attribute name</dt><dd>Its reactive properties, as <code>.prop</code>, <code>attribute</code> or <code>?attribute</code></dd></div>
+        <div><dt><code>slot="…"</code></dt><dd>The slots of the parent element</dd></div>
+        <div><dt><code>::part(…)</code> in <code>css`…`</code></dt><dd>The parts the element exposes</dd></div>
+        <div><dt><code>event.detail.</code></dt><dd>The keys the event is fired with</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>In WebStorm</h2>
+        <p>Screenshots from the sample project. VS Code shows the same information with its own hovers, code lenses and quick fixes.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="assets/screens/01-missing-element-quick-fix.webp" alt="WebStorm Alt+Enter menu offering to add ui-avatar to scopedElements, with a preview of the import and the entry" width="1680" height="1050" loading="lazy">
+          <figcaption>Alt+Enter adds the missing element and its import.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screens/02-scoped-element-to-templates.webp" alt="Popup listing the templates that use a scopedElements key" width="1680" height="1050" loading="lazy">
+          <figcaption>From a <code>scopedElements</code> key to every template using it.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screens/03-event-listeners.webp" alt="Popup listing the listeners of a dispatched event" width="1680" height="1050" loading="lazy">
+          <figcaption>From a dispatch to everyone listening.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screens/04-property-completion.webp" alt="Completion list of an element's reactive properties in a Lit template" width="1680" height="1050" loading="lazy">
+          <figcaption>The element's properties, as bindings or attributes.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screens/07-quick-documentation.webp" alt="Quick documentation popup showing the class a tag resolves to and where it is registered" width="1680" height="1050" loading="lazy">
+          <figcaption>Which class a tag resolves to, and where it is registered.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/screens/08-event-never-fired.webp" alt="Warning on an event binding that nothing in the project fires" width="1680" height="1050" loading="lazy">
+          <figcaption>An event nothing fires, caught before runtime.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band understands">
+      <div class="section-head">
+        <h2>It reads your code the way Lit does</h2>
+      </div>
+      <ul class="facts">
+        <li><code>static scopedElements</code> fields and getters, with every <code>return</code> branch</li>
+        <li>Spreads such as <code>...super.scopedElements</code> and shared constant objects</li>
+        <li>Inheritance through mixins, also when the mixin is applied in a variable</li>
+        <li>Render functions outside the class, checked against every class that calls them</li>
+        <li>Events fired with <code>new CustomEvent</code>, helpers like <code>this.fire()</code>, or <code>Event</code> subclasses</li>
+        <li>Event names in constants, enums and <code>as const</code> objects</li>
+        <li>Events documented with <code>@fires</code> or declared in an event map, for libraries</li>
+        <li>JavaScript and TypeScript</li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <h2>Install</h2>
+      </div>
+      <div class="install">
+        <article>
+          <h3>WebStorm and IntelliJ IDEA Ultimate</h3>
+          <p class="req">Version 2026.2 or later</p>
+          <p>Open <em>Settings</em>, then <em>Plugins</em>, search the Marketplace for <strong>Lit Scoped Elements</strong>, and install it.</p>
+          <a class="button primary" href="https://plugins.jetbrains.com/search?search=Lit%20Scoped%20Elements">Open JetBrains Marketplace</a>
+        </article>
+        <article>
+          <h3>VS Code</h3>
+          <p class="req">Version 1.90 or later</p>
+          <p>Open the <em>Extensions</em> view, search for <strong>Lit Scoped Elements</strong>, and install it.</p>
+          <a class="button primary" href="https://marketplace.visualstudio.com/items?itemName=cranes41.lit-scoped-elements">Open Visual Studio Marketplace</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Source code:
+      <a href="https://github.com/cranes41/lit-scoped-elements">JetBrains plugin</a> and
+      <a href="https://github.com/cranes41/vscode-lit-scoped-elements">VS Code extension</a>.
+      MIT license.
+    </p>
+    <p><a href="privacy.html">Privacy policy</a>: the plugin collects no data and makes no network requests.</p>
+  </footer>
+</body>
+</html>
