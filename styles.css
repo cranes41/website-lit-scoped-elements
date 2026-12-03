@@ -88,6 +88,7 @@ kbd {
 /* Header */
 
 .site-header {
+  box-sizing: content-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -397,16 +398,30 @@ main > section > * { max-width: 76rem; margin-left: auto; margin-right: auto; }
 .install .req { color: var(--slate); margin: 0.3rem 0 1rem; }
 .install p { max-width: 42ch; }
 .install .button { margin-top: 0.4rem; }
+.install .repo-link { margin: 1.1rem 0 0; font-size: var(--step--1); color: var(--slate); }
+
+/* Repositories */
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem 3rem;
+}
+.repos article { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.repos h3 { margin: 0 0 0.5rem; font-family: var(--mono); font-size: var(--step-0); font-weight: 600; overflow-wrap: anywhere; }
+.repos p { margin: 0 0 0.8rem; color: var(--slate); max-width: 46ch; }
+.repos ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
 
 /* Footer */
 
 .site-footer {
+  box-sizing: content-box;
   padding: 2.5rem var(--gutter) 3rem;
   max-width: 76rem;
   margin: 0 auto;
   color: var(--slate);
   font-size: var(--step--1);
-  border-top: 1px solid var(--mist);
+  border-top: 0;
 }
 .site-footer p { margin: 0.3rem 0; }
 
